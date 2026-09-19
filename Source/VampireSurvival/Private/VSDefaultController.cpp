@@ -4,6 +4,8 @@
 #include "VSDefaultController.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 
 void AVSDefaultController::BeginPlay() {
@@ -25,5 +27,9 @@ void AVSDefaultController::SetupInputComponent() {
 };
 
 void AVSDefaultController::InputMove(const FInputActionValue& value) {
+	FVector2D inputAxis = value.Get<FVector2D>();
 
+	if (ACharacter* controlledCharacter = GetCharacter()) {
+		controlledCharacter->GetMovementComponent()->AddInputVector(FVector(inputAxis.Y, inputAxis.X, 0));
+	}
 };
