@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "VSDefaultCharacter.h"
 #include "VampireSurvivalCharacter.generated.h"
 
 class UCameraComponent;
@@ -13,7 +14,7 @@ class USpringArmComponent;
  *  A controllable top-down perspective character
  */
 UCLASS(abstract)
-class AVampireSurvivalCharacter : public ACharacter
+class AVampireSurvivalCharacter : public AVSDefaultCharacter
 {
 	GENERATED_BODY()
 
